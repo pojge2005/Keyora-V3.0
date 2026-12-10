@@ -5,11 +5,11 @@ Follow them before making changes.
 
 ## Project
 
-- Project: Keyora V3.0, an ESP32-C3 embedded firmware project.
+- Project: Keyora V3.0, the next version of the SmartKeychain firmware.
 - Build system: PlatformIO.
 - Framework: Arduino.
-- Board: ESP32-C3 DevKitM-1.
-- Keep the existing platform and board configuration unless a verified requirement needs a change.
+- Board: ESP32-C3 Super Mini. Verify the exact board revision and PlatformIO board definition before hardware-specific work.
+- Current PlatformIO board identifier is provisional; confirm it against the exact Super Mini board before upload.
 
 ## Communication
 
@@ -41,6 +41,10 @@ Follow them before making changes.
 - Validate sensor readings, communication results, and hardware initialization.
 - Handle timeouts and errors. Do not assume peripherals always respond.
 - Keep memory, CPU, flash, power, and pin usage suitable for the ESP32-C3.
+- Initial V3 scope has no Wi-Fi, BLE, or OTA.
+- Use a software clock initially; keep the time source replaceable so an RTC can be added if requirements justify it.
+- Initial power scope is battery monitoring and controlled OLED display sleep; deep sleep is deferred.
+- Do not assign GPIO pins until the exact board revision and schematic are checked.
 - Check voltage levels, current limits, pin capabilities, pull-ups, and wiring before suggesting hardware connections.
 - Never invent pin assignments or electrical ratings. Verify the board or component documentation, or ask for the exact part.
 - Keep secrets, Wi-Fi credentials, tokens, and personal data out of source control.
